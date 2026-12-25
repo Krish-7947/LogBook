@@ -1,4 +1,4 @@
-import config from "../config/config";
+import config from "../env_config/env_config";
 import { Client, Account, ID } from "appwrite";
 
 export class AuthService {
@@ -15,17 +15,13 @@ export class AuthService {
 
 	async createAccount({ email, password, name }) {
 		try {
-			const userAccount = await this.account.create({
+			await this.account.create({
 				userId: ID.unique(),
 				email,
 				password,
 				name,
 			});
-			if (userAccount) {
-				return await this.login({ email, password });
-			}
-
-			return userAccount;
+			return await this.login({ email, password });
 		} catch (error) {
 			console.error("Appwrite service :: createAccount :: error", error);
 			throw error;
@@ -48,10 +44,14 @@ export class AuthService {
 		try {
 			return await this.account.get();
 		} catch (error) {
-			console.error("Appwrite service :: getCurrentUser :: error", error);
+			if (error?.code !== 401) {
+				console.error(
+					"Appwrite service :: getCurrentUser :: error",
+					error,
+				);
+			}
+			return null;
 		}
-
-		return null;
 	}
 
 	async logout() {
