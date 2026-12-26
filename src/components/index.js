@@ -3,5 +3,25 @@ import Footer from "./Footer/Footer";
 import Container from "./Container/Container";
 import Logo from "./Logo";
 import LogOutButton from "./Header/LogOutButton";
+import Input from "./Input";
+import Button from "./Button";
+import Select from "./Select";
+import PostCard from "./PostCard";
+import Login from "./Login";
+import SignUp from "./SignUp";
+import AuthLayout from "./AuthLayout";
 
-export { Header, Footer, Container, Logo, LogOutButton };
+export {
+	Header,
+	Footer,
+	Container,
+	Logo,
+	LogOutButton,
+	Input,
+	Button,
+	Select,
+	PostCard,
+	Login,
+	SignUp,
+	AuthLayout,
+};
