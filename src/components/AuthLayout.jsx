@@ -9,6 +9,7 @@ function Protected({ children, authentication = true }) {
 		(state) => state.auth.status,
 	);
 
+    // authentication represents if the user needs to login to view the certian page and we check it against authStatus
 	useEffect(() => {
 		if (
 			authentication &&
