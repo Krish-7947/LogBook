@@ -10,6 +10,8 @@ import PostCard from "./PostCard";
 import Login from "./Login";
 import SignUp from "./SignUp";
 import AuthLayout from "./AuthLayout";
+import RTE from "./RTE";
+import PostForm from "./PostForm/PostForm";
 
 export {
 	Header,
@@ -24,4 +26,6 @@ export {
 	Login,
 	SignUp,
 	AuthLayout,
+	RTE,
+	PostForm,
 };
