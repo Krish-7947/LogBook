@@ -28,14 +28,54 @@ export class Service {
 		}
 	}
 
-	async updatePost(slug, { title, content, featuredImage, status }) {
+	async updatePost(
+		currentSlug,
+		{ title, slug = currentSlug, content, featuredImage, status },
+	) {
 		try {
-			return await this.tablesDB.updateRow({
+			if (slug === currentSlug) {
+				return await this.tablesDB.updateRow({
+					databaseId: config.appwriteDatabaseId,
+					tableId: config.appwriteCollectionId,
+					rowId: currentSlug,
+					data: { title, content, featuredImage, status },
+				});
+			}
+
+			const currentPost = await this.tablesDB.getRow({
+				databaseId: config.appwriteDatabaseId,
+				tableId: config.appwriteCollectionId,
+				rowId: currentSlug,
+			});
+
+			const updatedPost = await this.tablesDB.createRow({
 				databaseId: config.appwriteDatabaseId,
 				tableId: config.appwriteCollectionId,
 				rowId: slug,
-				data: { title, content, featuredImage, status },
+				data: {
+					title,
+					content,
+					featuredImage:
+						featuredImage ?? currentPost.featuredImage,
+					status,
+					userId: currentPost.userId,
+				},
 			});
+
+			try {
+				await this.tablesDB.deleteRow({
+					databaseId: config.appwriteDatabaseId,
+					tableId: config.appwriteCollectionId,
+					rowId: currentSlug,
+				});
+			} catch (error) {
+				console.log(
+					"Appwrite service :: updatePost :: could not delete old slug",
+					error,
+				);
+			}
+
+			return updatedPost;
 		} catch (error) {
 			console.log("Appwrite service :: updatePost :: error", error);
 			return null;
