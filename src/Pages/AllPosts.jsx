@@ -6,7 +6,7 @@ function AllPosts() {
 	const [posts, setPosts] = useState([]);
 	useEffect(() => {
 		service.getPosts().then((data) => {
-			if (data) setPosts(data.documents);
+			if (data) setPosts(data.rows);
 		});
 	}, []);
 	return (

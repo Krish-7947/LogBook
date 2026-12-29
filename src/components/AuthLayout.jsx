@@ -9,7 +9,7 @@ function Protected({ children, authentication = true }) {
 		(state) => state.auth.status,
 	);
 
-    // authentication represents if the user needs to login to view the certian page and we check it against authStatus
+	// authentication represents if the user needs to login to view the certian page and we check it against authStatus
 	useEffect(() => {
 		if (
 			authentication &&
@@ -26,7 +26,7 @@ function Protected({ children, authentication = true }) {
 		setLoader(false);
 	}, [authStatus, navigate, authentication]);
 
-	return loader ? <h1>Loading...</h1> : { children };
+	return loader ? <h1>Loading...</h1> : <>{children}</>;
 }
 
 export default Protected;

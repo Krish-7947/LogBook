@@ -16,7 +16,7 @@ function PostForm({ post }) {
 	} = useForm({
 		defaultValues: {
 			title: post?.title || "",
-			slug: post?.slug || "",
+			slug: post?.$id || "",
 			content: post?.content || "",
 			status: post?.status || "active",
 		},
@@ -50,7 +50,7 @@ function PostForm({ post }) {
 			);
 
 			if (dbPost) {
-				navigate(`post/${dbPost.$id}`);
+				navigate(`/post/${dbPost.$id}`);
 			}
 		} else {
 			const file = await service.uploadFile(
@@ -64,7 +64,7 @@ function PostForm({ post }) {
 					userId: userData.$id,
 				});
 				if (dbPost) {
-					navigate(`post/${dbPost.$id}`);
+					navigate(`/post/${dbPost.$id}`);
 				}
 			}
 		}
@@ -75,7 +75,9 @@ function PostForm({ post }) {
 			return value
 				.trim()
 				.toLowerCase()
-				.replace(/^[a-zA-Z\d]+/g, "-");
+				.replace(/[^a-z\d]+/g, "-")
+				.replace(/^-/, "")
+				.slice(0, 36);
 		}
 
 		return "";
@@ -88,7 +90,7 @@ function PostForm({ post }) {
 					"slug",
 					slugTransform(value.title),
 					{
-						shuoldValidate: true,
+						shouldValidate: true,
 					},
 				);
 			}

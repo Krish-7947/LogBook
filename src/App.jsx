@@ -25,14 +25,12 @@ function App() {
 	}, []);
 
 	return loading ? null : (
-		<div className="min-h-screen flex flex-wrap content-between bg-gray-400">
-			<div className="w-full block">
-				<Header />
-				<main>
-					<Outlet />
-				</main>
-				<Footer />
-			</div>
+		<div className="min-h-screen flex flex-col bg-gray-400">
+			<Header />
+			<main className="flex-1">
+				<Outlet />
+			</main>
+			<Footer />
 		</div>
 	);
 }

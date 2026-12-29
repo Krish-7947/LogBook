@@ -7,7 +7,7 @@ function Home() {
 
 	useEffect(() => {
 		service.getPosts().then((posts) => {
-			if (posts) setPosts(posts.documents);
+			if (posts) setPosts(posts.rows);
 		});
 	}, []);
 
@@ -18,7 +18,7 @@ function Home() {
 					<div className="flex flex-wrap">
 						<div className="p-2 w-full">
 							<h1 className="text-2xl font-bold hover:text-gray-500">
-								Login to read posts
+								Login to view the posts
 							</h1>
 						</div>
 					</div>
